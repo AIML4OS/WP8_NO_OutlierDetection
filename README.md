@@ -1,10 +1,8 @@
 # play-aiml-edit
 
-Project repository for grant on AIML4OS related to WP8 - data editing.
+Statistics Norway’s AIML4OS WP8 use case on detecting accumulation errors in monthly turnover data using traditional statistical editing methods and machine-learning approaches.
 
-Created by:
-sjentoft <susiejentoft@gmail.com>
-
+Fork of the public repository: https://github.com/statisticsnorway/play-aiml-edit.
 ---
 
 Repository accompanying the article: 
