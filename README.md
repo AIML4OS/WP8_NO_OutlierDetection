@@ -2,13 +2,7 @@
 
 Statistics Norway’s AIML4OS WP8 use case on detecting accumulation errors in monthly turnover data using traditional statistical editing methods and machine-learning approaches.
 
-Fork of the public repository: https://github.com/statisticsnorway/play-aiml-edit.
----
-
-Repository accompanying the article: 
-
-Foss, A.H., Seierstad, A. and Mustad, R. 
-Comparing Traditional Editing Methods and Machine Learning Approaches for Outlier Detection: A Simulation Study  
+Fork of the public repository: https://github.com/statisticsnorway/play-aiml-edit. 
 
 # Purpose 
 
