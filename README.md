@@ -122,19 +122,21 @@ The main workflow is executed in the following order within the `src` directory:
 
 # Methods 
 
-Change-from-Previous-Period 
+#### Change-from-Previous-Period 
 
 Observations are flagged when turnover increases beyond a calibrated threshold relative to the previous month. Candidate thresholds were calibrated on historical data.  
 
-Hidiroglou–Berthelot 
+#### Hidiroglou–Berthelot 
 
 The HB method uses period-to-period ratios combined with establishment size information to identify unusual changes. Parameters were calibrated separately by industry group and month pair.  
 
-Isolation Forest 
+#### Isolation Forest 
 
-Isolation Forest was used as an unsupervised anomaly-detection method. The contamination parameter was selected using historical calibration data.  
+Isolation Forest was used as an unsupervised anomaly-detection method. The contamination parameter was selected using historical calibration data.
 
-LightGBM 
+Both Isolation forest and LightGBM are monotonic invariant (regarding features), meaning scaling and transformations (e.g., log-transform) will not change the splitting mechanism. It only relies on ordering and relative position.
+
+#### LightGBM 
 
 LightGBM was trained as a supervised classification model using simulated error labels. 
 
