@@ -1,4 +1,9 @@
 class Config:
+    # Mapper og filstier
+    project_name = "gs://ssb-vare-tjen-korttid-data-delt-vhi-aiml-prod/vhi-data"
+    mappe_utvalg = "utvalgsdata/utvalg_p"
+    aiml4os_mappe = ""
+    
     # Variabler
     years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     bedrift = "orgnrb"

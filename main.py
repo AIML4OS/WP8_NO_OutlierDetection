@@ -16,6 +16,7 @@ warnings.filterwarnings(
 from config.config import Config
 
 from src.data import (
+    get_all_data,
     create_features,
     make_synthetic_df
 )
@@ -31,12 +32,16 @@ from src.accumulation_error import AccumulationErrors
 
 
 if __name__ == "__main__":
-    print("Making synthetic data:")
-    hent_data = make_synthetic_df(
-        n_orgs=150,
-        years=range(min(Config.years), max(Config.years) + 1),
-        seed=Config.seed,
-    )
+    print("Get data:")
+    try:
+        hent_data = get_all_data(cfg=Config)
+    except Exception as e:
+        print(f"Using synthetic data as data source.")
+        hent_data = make_synthetic_df(
+            n_orgs=150,
+            years=range(min(Config.years), max(Config.years) + 1),
+            seed=Config.seed,
+        )
 
     print("Creating accumulation errors:")
     make_errors = AccumulationErrors(

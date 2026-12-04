@@ -2,9 +2,11 @@
 
 Statistics Norway’s AIML4OS WP8 use case on detecting accumulation errors in monthly turnover data using traditional statistical editing methods and machine-learning approaches.
 
-Fork of the public repository: https://github.com/statisticsnorway/play-aiml-edit. 
+Fork of the public repository: https://github.com/statisticsnorway/play-aiml-edit.
 
-# Purpose 
+Synthetic data is given to test the code.
+
+# Purpose
 
 This repository contains the code used to: 
 
@@ -28,7 +30,6 @@ The study compares four approaches to detecting accumulation errors:
 
 - LightGBM  
 
- 
 
 # Background 
 
@@ -42,7 +43,7 @@ To evaluate alternative editing methods under controlled conditions, a simulatio
 
 # Data Availability 
 
-The original data are confidential establishment-level turnover data from Statistics Norway's Index of Wholesale and Retail Sales. These data cannot be publicly shared. This repository therefore runs on synthetic data only, generated in `src/data/`.
+The original data are confidential establishment-level turnover data from Statistics Norway's Index of Wholesale and Retail Sales. These data cannot be publicly shared. With access, `main.py` reads the original data from the paths in `config/config.py`. Otherwise it falls back to synthetic data, generated in `src/data/`.
 
 
 ## Input Data
@@ -95,7 +96,7 @@ This setup mimics an operational production environment and prevents information
 The main workflow is executed in the following order within the `src` directory:
  
 1. **data/**
-- Generate synthetic turnover data.
+- Load the original data, or generate synthetic turnover data.
 - Feature engineering and data preparation routines.
  
 2. **accumulation_error/**
