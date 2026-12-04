@@ -1,12 +1,4 @@
-from dynaconf import Dynaconf
-
-
 class Config:
-    # Mapper og filstier
-    project_name = "gs://ssb-vare-tjen-korttid-data-delt-vhi-aiml-prod/vhi-data"
-    mappe_utvalg = "utvalgsdata/utvalg_p"
-    aiml4os_mappe = ""
-
     # Variabler
     years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     bedrift = "orgnrb"
@@ -35,10 +27,3 @@ class Config:
     # Training parameters
     eval_metric = "f1_score" # precision, recall, f1_score, f_beta, f2_score, loss (what losses are possible?)
     greater_is_better = True
-
-settings = Dynaconf(
-    settings_files=["settings.toml"],
-    envvar_prefix="DYNACONF",
-    environments=True,
-    env="default",  # Change this to gsbuckets for use with google storage buckets
-)

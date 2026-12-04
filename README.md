@@ -42,7 +42,7 @@ To evaluate alternative editing methods under controlled conditions, a simulatio
 
 # Data Availability 
 
-The original data are confidential establishment-level turnover data from Statistics Norway's Index of Wholesale and Retail Sales. These data cannot be publicly shared. Synthetic data is made for users without access to the confidential source data.  
+The original data are confidential establishment-level turnover data from Statistics Norway's Index of Wholesale and Retail Sales. These data cannot be publicly shared. This repository therefore runs on synthetic data only, generated in `src/data/`.
 
 
 ## Input Data
@@ -95,24 +95,19 @@ This setup mimics an operational production environment and prevents information
 The main workflow is executed in the following order within the `src` directory:
  
 1. **data/**
-- Load and prepare input data.
+- Generate synthetic turnover data.
 - Feature engineering and data preparation routines.
-- Generate synthetic data for users without access to the confidential source data.
  
 2. **accumulation_error/**
 - Simulate accumulation errors.
 - Create ground-truth error labels used for model evaluation.
  
-3. **functions/**
-- Utility functions used throughout the project.
-
- 
-4. **models/**
+3. **models/**
 - Train, calibrate, and evaluate the machine-learning models:
 - Isolation Forest
 - LightGBM
  
-5. **HB_and_accumulation_models/**
+4. **HB_and_accumulation_models/**
 - Calibrate parameters for the traditional editing methods.
 - Run the Hidiroglou–Berthelot (HB) method.
 - Run the Change-from-Previous-Period method.
