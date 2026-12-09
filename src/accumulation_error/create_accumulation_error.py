@@ -139,7 +139,7 @@ class AccumulationErrors:
         result = np.zeros(len(values))
         result[0] = values[0]
         for i in range(1, len(values)):
-            if np.random.random() < error_probability:
+            if self.rng.random() < error_probability:
                 result[i] = np.sum(values[:i+1])
             else:
                 result[i] = values[i]

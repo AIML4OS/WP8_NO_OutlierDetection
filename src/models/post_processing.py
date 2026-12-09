@@ -19,7 +19,8 @@ def postprocess_consecutive(
         )
         working.loc[group.index, "pred"] = filtered
 
-    result = working["pred"].values
+    # Back to the input row order; the sort above was only for finding runs.
+    result = working.sort_index()["pred"].values
     return result
 
 

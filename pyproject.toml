@@ -7,8 +7,6 @@ license = "MIT"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "dapla-toolbelt >=4.0.0",
-    "dynaconf >=3.2",
     "ipykernel >=6.29",
     "scikit-learn (>=1.7.2,<2.0.0)",
     "prophet (>=1.1.7,<2.0.0)",
@@ -17,15 +15,13 @@ dependencies = [
     "setuptools (>=80.9.0,<81.0.0)",
     "ssb-vaskify (>=0.0.5,<0.0.6)",
     "seaborn (>=0.13.2,<0.14.0)",
+    "dapla-toolbelt (>=4.1.0,<5.0.0)",
 ]
 
 [tool.poetry]
 requires-poetry = ">=2.0"
-# To include functions in Jupyter Notebooks from other parts of the directory tree,
-# without using ProjectRoot from ssb-fagfunksjoner.
 packages = [
     { include = "config" },
-    { include = "functions", from = "src" },
 ]
 
 [tool.poetry.dependencies]
@@ -36,8 +32,6 @@ pytest = ">=9.0.3"
 pytest-cov = ">=5.0.0"
 black = {extras = ["jupyter"], version = ">=24.4.2"}
 isort = ">=5.12.0"
-pre-commit = ">=3.3.1"
-pre-commit-hooks = ">=4.4.0"
 
 [build-system]
 requires = ["poetry-core>=2.0"]
@@ -58,5 +52,5 @@ notebook_metadata_filter = "jupytext.text_representation,-jupytext.text_represen
 cell_metadata_filter = "-papermill,tags"
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = [".", "src"]
 testpaths = ["tests"]

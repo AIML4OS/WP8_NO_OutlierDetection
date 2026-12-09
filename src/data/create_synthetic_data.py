@@ -11,7 +11,8 @@ def make_synthetic_df(n_orgs=150, years=range(2018, 2025), seed=1):
         for year in years:
             for month in range(1, 13):
                 date = pd.Timestamp(year=year, month=month, day=1)
-                seasonal = 1 + 0.1 * np.sin(2 * np.pi * month / 12)
+                seasonal = 1 + 0.25 * np.sin(2 * np.pi * month / 12) # should give high score as not too much variation
+                # seasonal = 1 + 1.0 * rng.uniform(0, 10) # should give low score as large variation
                 noise = rng.normal(1, 0.30)
                 value = max(0, base_level * seasonal * noise)
                 records.append({

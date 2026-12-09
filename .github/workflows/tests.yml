@@ -2,9 +2,6 @@ name: Tests
 
 on:
   push:
-    branches:
-      - main
-      - master
   pull_request:
 
 permissions:
@@ -17,8 +14,6 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # Shallow clones disabled for a better SonarCloud analysis
 
       - name: Install Poetry
         run: |
@@ -33,3 +28,6 @@ jobs:
 
       - name: Install dependencies
         run: poetry install
+
+      - name: Run tests
+        run: poetry run pytest
