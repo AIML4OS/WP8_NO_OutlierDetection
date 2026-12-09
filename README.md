@@ -89,7 +89,7 @@ Calibration periods varied by method:
  
 - The independent evaluation period covered **January 2024 to April 2025**.
  
-This setup mimics an operational production environment and prevents information leakag 
+This setup mimics an operational production environment and prevents information leakage
 
 # Repository Structure
  
